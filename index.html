@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030304">
+  <meta name="description" content="GO by AraSpaceZ · private multi-model AI chat. Cloud or local models, keys and history stay in your browser.">
+  <title>GO</title>
+  <link rel="icon" type="image/png" href="assets/img/go.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="assets/js/ui/uxiopix.js"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Space Grotesk"', 'sans-serif'],
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('dark');</script>
+</head>
+<body>
+
+  <div id="app">
+
+    <aside class="sidebar">
+      <button id="mobile-close" aria-label="Close sidebar" data-i18n-aria-label="app.closeSidebar" data-ic="x"></button>
+      <div class="sidebar-head">
+        <div class="brand">
+          <div class="brand-logo" id="brand-logo"></div>
+          <div>
+            <div class="brand-name grad-text">GO</div>
+            <div class="brand-series" data-i18n="app.brandSeries">AraSpaceZ</div>
+          </div>
+        </div>
+        <button id="new-chat-btn">
+          <span data-ic="plus"></span>
+          <span data-i18n="app.newChat">New chat</span>
+        </button>
+      </div>
+      <div class="sidebar-search-wrap">
+        <input id="sidebar-search" type="text" placeholder="Search chats..." data-i18n-placeholder="app.searchChats" autocomplete="off">
+      </div>
+      <nav id="chat-list" aria-label="Conversations"></nav>
+      <div class="sidebar-foot">
+        <button id="side-usage" class="side-usage" title="Token usage" data-i18n-title="app.tokenUsage"></button>
+        <button id="provider-status" title="Connection status" data-i18n-title="app.connectionStatus"></button>
+        <button id="open-settings">
+          <span data-ic="gear"></span>
+          <span data-i18n="app.settings">Settings</span>
+        </button>
+        <button id="donate-btn" class="side-donate" title="GO makes no money" data-i18n-title="app.donateTitle">
+          <span data-ic="coffee"></span>
+          <span data-i18n="app.donateButton">Buy a coffee</span>
+        </button>
+      </div>
+    </aside>
+    <div id="mobile-backdrop" aria-hidden="true"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="hamburger" class="icon-btn" aria-label="Open sidebar" data-i18n-aria-label="app.openSidebar" data-ic="menu"></button>
+        <button id="model-chip" title="Change model" data-i18n-title="app.changeModel">
+          <span class="chip-dot"></span>
+          <span id="model-chip-model">select a model</span>
+          <span class="caret" data-ic="chevron"></span>
+        </button>
+        <span id="chat-title" class="topbar-title"></span>
+        <div class="topbar-right">
+          <button id="hud-chip" class="hud-chip" title="Token usage" data-i18n-title="app.tokenUsage">
+            <span class="hud-ic" data-ic="activity"></span>
+            <span id="hud-text">0</span>
+          </button>
+          <button id="find-btn" class="icon-btn" title="Find in chat" data-i18n-title="app.findInChat" aria-label="Find in chat" data-i18n-aria-label="app.findInChat" data-ic="search"></button>
+          <button id="race-btn" class="pill-btn" title="GO RACE" data-i18n-title="app.raceTitle">
+            <span data-ic="bolt"></span><span>RACE</span>
+          </button>
+          <button id="focus-btn" class="icon-btn" title="Focus mode" data-i18n-title="app.focusMode" aria-label="Focus mode" data-i18n-aria-label="app.focusMode" data-ic="maximize"></button>
+          <button id="palette-btn" class="icon-btn" title="Command palette" data-i18n-title="app.commandPalette" aria-label="Command palette" data-i18n-aria-label="app.commandPalette" data-ic="command"></button>
+          <button id="chat-menu-btn" class="icon-btn" title="Chat options" data-i18n-title="app.chatOptions" aria-label="Chat options" data-i18n-aria-label="app.chatOptions" data-ic="dots"></button>
+        </div>
+        <div id="chat-menu" class="chat-menu" role="menu"></div>
+      </header>
+
+      <div id="model-picker" role="dialog" aria-label="Model picker" data-i18n-aria-label="app.modelPicker"></div>
+
+      <div id="chat-search" class="find-bar" role="search">
+        <div class="find-inner">
+          <span class="find-ic" data-ic="search"></span>
+          <input id="find-input" type="text" placeholder="Find in this chat..." data-i18n-placeholder="app.findPlaceholder" autocomplete="off">
+          <span id="find-count">0</span>
+          <button id="find-prev" class="icon-btn sm" title="Previous match" data-i18n-title="app.findPrev" aria-label="Previous match" data-i18n-aria-label="app.findPrev" data-ic="arrowUp"></button>
+          <button id="find-next" class="icon-btn sm" title="Next match" data-i18n-title="app.findNext" aria-label="Next match" data-i18n-aria-label="app.findNext" data-ic="arrowDown"></button>
+          <button id="find-close" class="icon-btn sm" title="Close search" data-i18n-title="app.findClose" aria-label="Close search" data-i18n-aria-label="app.findClose" data-ic="x"></button>
+        </div>
+      </div>
+
+      <section id="messages" aria-live="polite"></section>
+      <button id="scroll-bottom" title="Scroll to latest" data-i18n-title="app.scrollLatest" aria-label="Scroll to latest" data-i18n-aria-label="app.scrollLatest" data-ic="arrowDown"></button>
+
+      <div class="composer-wrap">
+        <div id="drop-overlay" aria-hidden="true">
+          <div class="drop-box">
+            <span data-ic="upload"></span>
+            <span class="drop-t" data-i18n="app.dropTitle">Drop images or files to attach</span>
+            <span class="drop-s" data-i18n="app.dropHint">PNG, JPG, SVG, TXT, MD, JSON, code</span>
+          </div>
+        </div>
+        <div id="slash-menu" class="slash-menu" role="menu"></div>
+        <div id="persona-menu" class="persona-menu" role="menu"></div>
+        <div class="composer">
+          <div id="attach-row" class="attach-row"></div>
+          <div id="image-bar" class="image-bar">
+            <span class="image-bar-tag"><span data-ic="image"></span><span data-i18n="app.imageMode">Image</span></span>
+            <select id="image-model" class="image-select" title="Image generation model" data-i18n-title="app.imageModelLabel" aria-label="Image generation model" data-i18n-aria-label="app.imageModelLabel"></select>
+            <select id="image-aspect" class="image-select aspect" title="Aspect ratio" data-i18n-title="app.aspectLabel" aria-label="Aspect ratio" data-i18n-aria-label="app.aspectLabel">
+              <option value="auto" data-i18n="app.ratioAuto">ratio · auto</option>
+              <option value="1:1" data-i18n="app.ratioLabel" data-i18n-params='{"ratio":"1:1"}'>ratio · 1:1</option>
+              <option value="16:9" data-i18n="app.ratioLabel" data-i18n-params='{"ratio":"16:9"}'>ratio · 16:9</option>
+              <option value="9:16" data-i18n="app.ratioLabel" data-i18n-params='{"ratio":"9:16"}'>ratio · 9:16</option>
+              <option value="4:3" data-i18n="app.ratioLabel" data-i18n-params='{"ratio":"4:3"}'>ratio · 4:3</option>
+              <option value="3:4" data-i18n="app.ratioLabel" data-i18n-params='{"ratio":"3:4"}'>ratio · 3:4</option>
+              <option value="3:2" data-i18n="app.ratioLabel" data-i18n-params='{"ratio":"3:2"}'>ratio · 3:2</option>
+              <option value="2:3" data-i18n="app.ratioLabel" data-i18n-params='{"ratio":"2:3"}'>ratio · 2:3</option>
+            </select>
+            <button id="image-refresh" class="cb-btn sm" title="Refresh the image model list" data-i18n-title="app.refreshImageModels" aria-label="Refresh image models" data-i18n-aria-label="app.refreshImageModels" data-ic="refresh"></button>
+          </div>
+          <div id="video-bar" class="image-bar">
+            <span class="image-bar-tag"><span data-ic="play"></span><span data-i18n="app.videoMode">Video</span></span>
+            <select id="video-model" class="image-select" title="Video generation model" data-i18n-title="app.videoModelLabel" aria-label="Video generation model" data-i18n-aria-label="app.videoModelLabel"></select>
+            <select id="video-aspect" class="image-select aspect" title="Aspect ratio" data-i18n-title="app.aspectLabel" aria-label="Aspect ratio" data-i18n-aria-label="app.aspectLabel">
+              <option value="auto" data-i18n="app.ratioAuto">ratio · auto</option>
+              <option value="16:9" data-i18n="app.ratioLabel" data-i18n-params='{"ratio":"16:9"}'>ratio · 16:9</option>
+              <option value="9:16" data-i18n="app.ratioLabel" data-i18n-params='{"ratio":"9:16"}'>ratio · 9:16</option>
+              <option value="4:3" data-i18n="app.ratioLabel" data-i18n-params='{"ratio":"4:3"}'>ratio · 4:3</option>
+            </select>
+            <select id="video-duration" class="image-select aspect" title="Duration (seconds)" data-i18n-title="app.durationLabel" aria-label="Duration" data-i18n-aria-label="app.durationLabel">
+              <option value="5" data-i18n="app.secondsLabel" data-i18n-params='{"n":5}'>5 seconds</option>
+              <option value="10" data-i18n="app.secondsLabel" data-i18n-params='{"n":10}'>10 seconds</option>
+              <option value="15" data-i18n="app.secondsLabel" data-i18n-params='{"n":15}'>15 seconds</option>
+            </select>
+            <button id="video-refresh" class="cb-btn sm" title="Refresh the video model list" data-i18n-title="app.refreshVideoModels" aria-label="Refresh video models" data-i18n-aria-label="app.refreshVideoModels" data-ic="refresh"></button>
+          </div>
+          <div class="composer-main">
+            <textarea id="composer-input" rows="1" placeholder="Message GO... or type / for commands" data-i18n-placeholder="app.composerPlaceholder" aria-label="Message" data-i18n-aria-label="app.message"></textarea>
+            <div class="composer-bar">
+              <div class="cb-left">
+                <button id="attach-btn" class="cb-btn" title="Attach images or files" data-i18n-title="app.attachButton" aria-label="Attach" data-i18n-aria-label="app.attachButton" data-ic="clip"></button>
+                <button id="image-mode-btn" class="cb-btn" title="Generate an image instead of chatting" data-i18n-title="app.imageModeButton" aria-label="Image mode" data-i18n-aria-label="app.imageModeButton" data-ic="image"></button>
+                <button id="video-mode-btn" class="cb-btn" title="Generate a video instead of chatting" data-i18n-title="app.videoModeButton" aria-label="Video mode" data-i18n-aria-label="app.videoModeButton" data-ic="play"></button>
+                <button id="web-btn" class="cb-btn" title="Let the model search the web" data-i18n-title="app.webButton" aria-label="Web search" data-i18n-aria-label="app.webButton" data-ic="globe"></button>
+                <button id="enhance-btn" class="cb-btn" title="Polish this prompt with AI" data-i18n-title="app.enhanceButton" aria-label="Polish prompt" data-i18n-aria-label="app.enhanceButton" data-ic="wand"></button>
+                <button id="voice-btn" class="cb-btn" title="Voice input" data-i18n-title="app.voiceButton" aria-label="Voice input" data-i18n-aria-label="app.voiceButton" data-ic="mic"></button>
+                <button id="persona-btn" class="cb-btn wide" title="Choose a persona for the model" data-i18n-title="app.personaButton" aria-label="Persona" data-i18n-aria-label="app.personaButton" data-ic="tag"><span id="persona-name" class="persona-name">Persona</span></button>
+                <span id="draft-tokens" class="draft-tokens"></span>
+              </div>
+              <div class="cb-right">
+                <span class="send-hint">Enter</span>
+                <button id="send-btn" data-mode="send" title="Send" data-i18n-title="app.sendButton" aria-label="Send" data-i18n-aria-label="app.sendButton"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="composer-hint" data-i18n-html="app.composerHint"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="palette"></div>
+  <div id="compare-overlay"></div>
+  <div id="settings-modal" aria-hidden="true"></div>
+  <div id="donate-overlay" aria-hidden="true"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <input type="file" id="file-input" multiple hidden>
+
+  <!-- ARA SPACEZ -->
+  <script src="assets/js/core/i18n.js"></script>
+  <script src="assets/js/core/util.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/markdown.js"></script>
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/features/diff.js"></script>
+  <script src="assets/js/features/providers.js"></script>
+  <script src="assets/js/features/auth.js"></script>
+  <script src="assets/js/features/chat.js"></script>
+  <script src="assets/js/ui/ui.js"></script>
+  <script src="assets/js/ui/settings.js"></script>
+  <script src="assets/js/ui/app.js"></script>
+</body>
+</html>

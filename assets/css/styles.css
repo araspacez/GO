@@ -1,0 +1,16 @@
+/*
+ * AraSpaceZ · GO - stylesheet entry point
+ * -----------------------------------------------------------------------------
+ * The stylesheet is split into three files, loaded in this order:
+ *
+ *   tokens.css       design tokens, theme variables, base reset, typography
+ *   layout.css       application shell, sidebar, top bar, messages, composer
+ *   components.css   RACE grid, modals, charts, toasts, responsive rules
+ *
+ * Design language: sharp corners everywhere, the round GO orbit mark is the
+ * only circle that is kept.
+ */
+
+@import url("tokens.css");
+@import url("layout.css");
+@import url("components.css");

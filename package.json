@@ -1,0 +1,42 @@
+{
+  "name": "araspacez-go",
+  "version": "1.0.0",
+  "description": "A private, multi-model AI chat interface that runs entirely in your browser. No backend, no telemetry, no accounts.",
+  "keywords": [
+    "ai",
+    "chat",
+    "llm",
+    "openrouter",
+    "local-llm",
+    "ollama",
+    "privacy",
+    "vanilla-js",
+    "no-build"
+  ],
+  "homepage": "https://rafiultanim.github.io/go/",
+  "bugs": {
+    "url": "https://github.com/araspacez/GO/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/araspacez/GO.git"
+  },
+  "license": "MIT",
+  "author": "Rafiul Tanim",
+  "private": true,
+  "scripts": {
+    "test": "node tools/check.js && node tools/smoke.js",
+    "check": "node tools/check.js",
+    "smoke": "node tools/smoke.js",
+    "serve": "python -m http.server 8000",
+    "start": "python -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "contributors": [
+    "AraSpaceZ"
+  ]
+}
