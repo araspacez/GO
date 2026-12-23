@@ -46,7 +46,7 @@ GO is built for people who want flexibility and visibility when working with AI.
 - **Live site:** <https://rafiultanim.github.io/go/>
 - **Source code:** <https://github.com/araspacez/GO>
 - **Company:** [AraSpaceZ](https://github.com/araspacez)
-- **Developer:** [Rafiul Tanim](https://github.com/RafiulTanim) - co-founder & CEO, AraSpaceZ
+- **Developer:** [Rafiul Tanim](https://github.com/RafiulTanim) - founder & CEO, AraSpaceZ
 
 ## Quick start
 
@@ -287,6 +287,6 @@ GO is released under the [MIT License](LICENSE). Third-party components and thei
 
 **GO · [AraSpaceZ](https://github.com/araspacez)**
 
-Built with care by [Rafiul Tanim](https://github.com/RafiulTanim), co-founder & CEO of [AraSpaceZ](https://github.com/araspacez).
+Built with care by [Rafiul Tanim](https://github.com/RafiulTanim), founder & CEO of [AraSpaceZ](https://github.com/araspacez).
 
 </div>
